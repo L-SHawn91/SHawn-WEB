@@ -75,6 +75,8 @@ h2 .fold { font-size:10px; padding:1px 6px; margin-left:6px; }
 #f-wrap.folded, #o-wrap.folded { display:none; }
 /* phone layout (2026-10-28): panels sit behind the 메뉴/결과 buttons so the 3D view is visible and pinchable */
 #mbar { display:none; }
+#caveat { position:fixed; left:10px; bottom:6px; font-size:10.5px; opacity:.62; pointer-events:none; z-index:5; color:var(--fg); text-shadow:0 0 3px var(--bg, #000); }
+body.m-left #caveat { display:none; }
 @media (max-width: 760px) {
   #mbar { display:flex; position:fixed; top:8px; right:8px; gap:6px; z-index:20; }
   #mbar button { font:inherit; font-size:13px; padding:7px 12px; border-radius:9px; border:1px solid var(--bd); background:var(--pan); color:var(--fg); }
@@ -85,6 +87,15 @@ h2 .fold { font-size:10px; padding:1px 6px; margin-left:6px; }
   body.m-left #left, body.m-right #right { display:block; }
   #info { left:8px; right:8px; top:auto; bottom:8px; width:auto; max-height:42%; }
   body.m-left #info.show, body.m-right #info.show { display:none; }
+}
+
+/* 2026-10-28 owner: panels kept out of the way — hidden by default on every screen, opened with [메뉴]/[결과] */
+@media (min-width: 761px) {
+  #mbar { display:flex; position:fixed; top:10px; right:10px; gap:6px; z-index:20; }
+  #mbar button { font:inherit; font-size:13px; padding:7px 12px; border-radius:9px; border:1px solid var(--bd); background:var(--pan); color:var(--fg); cursor:pointer; }
+  #mbar button.on { box-shadow:0 0 0 2px #6fa8ff inset; }
+  #left, #right { display:none; }
+  body.m-left #left, body.m-right #right, body.capture #left, body.capture #right { display:block; }
 }
 </style>
 </head>
@@ -117,6 +128,7 @@ h2 .fold { font-size:10px; padding:1px 6px; margin-left:6px; }
   • 세포를 옆으로 넓히고 핵을 정단 쪽으로 올려 세포질을 넓혔다(핵:세포 부피 비 약 2% — 실제 상피세포보다 핵이 작게 보이는 표현용 배치).<br>
   • 외인성 WNT 는 넣지 않는다(RSPO1 은 있는 WNT 신호를 증폭). N2·B27 에 insulin·progesterone 이 배경으로 있다. 미포함: Notch·YAP·p38(SB202190).</div>
 </div>
+<div id="caveat">도식 · 보기 위해 세포질을 과장함(실제 N/C 비 아님) · 켜짐은 규칙 기반 표시(정량 아님)</div>
 <div id="mbar"><button type="button" data-p="left">메뉴</button><button type="button" data-p="right">결과</button><button type="button" data-p="close" aria-label="패널 닫기">✕</button></div>
 <div id="info" class="panel"></div>
 <div id="capHead" class="panel"><b>자궁내막 오가노이드 배지(ExM) — 세포 신호전달 3D</b>
@@ -4678,7 +4690,7 @@ uniform vec3 fcCam; uniform vec3 fcDir; uniform float fcTmax; uniform float fcSl
 </script>
 <script>/* phone layout buttons */(function(){var b=document.body,bar=document.getElementById('mbar'),info=document.getElementById('info'),narrow=function(){return window.matchMedia('(max-width: 760px)').matches;};
 function sync(){[].forEach.call(bar.children,function(x){x.classList.toggle('on',b.classList.contains('m-'+x.getAttribute('data-p')));});}
-bar.addEventListener('click',function(e){var p=e.target.getAttribute('data-p');if(!p)return;var on=b.classList.contains('m-'+p);b.classList.remove('m-left','m-right');if(p==='close'){info.classList.remove('show');}else if(!on)b.classList.add('m-'+p);sync();});
-var t0=Date.now();(function closeStartInfo(){if(window.__cell&&window.__cell.ready){if(narrow())info.classList.remove('show');return;}if(Date.now()-t0<30000)setTimeout(closeStartInfo,200);})();})();</script>
+bar.addEventListener('click',function(e){var p=e.target.getAttribute('data-p');if(!p)return;var on=b.classList.contains('m-'+p);if(p==='close'){b.classList.remove('m-left','m-right');info.classList.remove('show');}else if(narrow()){b.classList.remove('m-left','m-right');if(!on)b.classList.add('m-'+p);}else b.classList.toggle('m-'+p,!on);sync();});
+var t0=Date.now();(function closeStartInfo(){if(window.__cell&&window.__cell.ready){info.classList.remove('show');return;}if(Date.now()-t0<30000)setTimeout(closeStartInfo,200);})();})();</script>
 </body>
 </html>
