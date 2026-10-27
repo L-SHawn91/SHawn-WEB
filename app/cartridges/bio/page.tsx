@@ -1,3 +1,4 @@
+// i18n-exempt: research page copy is Korean-only by design; shared chrome handles language switching.
 import { Footer } from "@/components/ui/footer";
 import Link from "next/link";
 
