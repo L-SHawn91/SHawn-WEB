@@ -6,16 +6,17 @@ import { Exm3dViewer } from "@/components/bio/exm-3d-viewer";
 export const metadata = {
   title: "자궁내막 오가노이드 · 성장인자 신호전달 3D 모델",
   description:
-    "EGF/IGF, TGF-β, WNT/β-catenin, Notch, Hedgehog, BMP-SMAD 경로와 PDB 실측 단백질 구조로 만든 자궁내막 오가노이드 신호전달 대화형 3D 모델.",
+    "Wnt/R-spondin, BMP, TGF-β/Activin, RTK(EGF·FGF10·HGF·insulin), RHO–ROCK, 산화·NAD+, 에스트로겐 7개 경로와 PDB 실측 단백질 구조로 만든 자궁내막 오가노이드 신호전달 대화형 3D 모델.",
 };
 
 const SIGNALS = [
-  { name: "EGF / IGF", chain: "EGFR → ERBB2 → SHC/GRB2 → SOS → RAS → RAF → MEK → ERK", tone: "emerald" },
-  { name: "TGF-β", chain: "TGFBR1/2 (ALK5) → SMAD2/3 + SMAD4", tone: "green" },
-  { name: "WNT / β-catenin", chain: "Frizzled/LRP5 → DVL → GSK3β-AXIN-CK1 → β-catenin", tone: "cyan" },
-  { name: "Notch", chain: "NOTCH1/2 → HES1 (구충절제 조절)", tone: "blue" },
-  { name: "Hedgehog", chain: "PTCH1 → SMO → GLI1", tone: "violet" },
-  { name: "BMP / SMAD", chain: "ALK2/3 → SMAD1/5 + SMAD4", tone: "fuchsia" },
+  { name: "Wnt / R-spondin", chain: "RSPO1 → LGR4/5 ⊣ ZNRF3·RNF43 → FZD·LRP5/6 → β-catenin → TCF/LEF", tone: "cyan" },
+  { name: "BMP / SMAD", chain: "BMP2/4/7 → BMPR2 + ALK2·ALK3 → SMAD1/5/9·SMAD4 → ID1·ID2 (Noggin 차단)", tone: "fuchsia" },
+  { name: "TGF-β / Activin", chain: "TGFBR2 → ALK5 · ACVR2 → ALK4 → SMAD2/3·SMAD4 (A83-01 차단)", tone: "green" },
+  { name: "RTK (EGF · FGF10 · HGF · insulin)", chain: "EGFR·FGFR2b·MET·INSR → RAS → RAF → MEK → ERK · PI3K → AKT → mTORC1", tone: "emerald" },
+  { name: "RHO–ROCK", chain: "계대 해리 → RHOA → ROCK1/2 → MLC (Y-27632 차단)", tone: "blue" },
+  { name: "산화 · NAD+", chain: "NAC ⊣ ROS · Nicotinamide → NAD+ → SIRT1", tone: "violet" },
+  { name: "에스트로겐 (호르몬 처리 때)", chain: "E2 → ERα (ESR1) → PGR·GREB1", tone: "rose" },
 ];
 
 const PARTS = [
@@ -33,7 +34,7 @@ const PARTS = [
   },
   {
     title: "조작",
-    body: "드래그로 회전, 휠로 확대, 부위를 클릭하면 정보 패널이 열린다. 상단 버튼으로 단면, 신호 흐름, 핵공, 구조 화질을 켜고 끌 수 있다(핵공은 처음에 숨겨 둔다).",
+    body: "드래그로 회전, 휠(폰은 두 손가락)로 확대, 부위를 클릭하면 정보 패널이 열린다. 폰에서는 패널이 [메뉴]·[결과] 버튼 뒤에 있다. 상단 버튼으로 단면, 신호 흐름, 핵공, 구조 화질을 켜고 끌 수 있다(핵공은 처음에 숨겨 둔다).",
   },
 ];
 
@@ -57,7 +58,7 @@ export default function ExmSignaling3dPage() {
             </h1>
           </div>
           <p className="text-gray-400 text-lg max-w-3xl">
-            EGF/IGF · TGF-β · WNT/β-catenin · Notch · Hedgehog · BMP-SMAD 경로를 하나의
+            Wnt/R-spondin · BMP · TGF-β/Activin · RTK · RHO–ROCK · 산화·NAD+ · 에스트로겐 7개 경로를 하나의
             세포 안 공간에 놓고, PDB 실측 단백질 구조와 나란히 얹은 대화형 3D 모델이다.
             회전·확대하고, 부위를 클릭해 각 분자의 위치를 확인한다.
           </p>

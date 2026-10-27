@@ -12,7 +12,7 @@ const VARIANTS = [
   {
     id: "watercolor",
     label: "수채화풍",
-    note: "Goodsell 스케일 · 수채 렌더",
+    note: "수채화풍 렌더 · 같은 Å 축척",
     file: "ExM_cell_3D_watercolor.html",
   },
   {

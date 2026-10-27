@@ -163,7 +163,7 @@ export default function BioWorld() {
                     성장인자 신호전달 3D 모델 (대화형)
                   </h3>
                   <p className="text-gray-400 text-sm mb-3">
-                    EGF/IGF · TGF-β · WNT/β-catenin · Notch · Hedgehog · BMP-SMAD 경로와
+                    Wnt/R-spondin · BMP · TGF-β/Activin · RTK · RHO–ROCK · 산화·NAD+ · 에스트로겐 경로와
                     PDB 실측 단백질 구조를 한 세포 안에 배치한 3D 모델. 회전·확대하고
                     부위를 클릭해 각 분자의 위치를 확인할 수 있다.
                   </p>
