@@ -1,3 +1,4 @@
+// i18n-exempt: research page copy is Korean-only by design; shared chrome handles language switching.
 import { Footer } from "@/components/ui/footer";
 import Link from "next/link";
 
@@ -149,6 +150,30 @@ export default function BioWorld() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* 대화형 3D 모델 */}
+        <div className="mb-12">
+          <Link href="/cartridges/bio/exm-signaling-3d">
+            <div className="bg-gradient-to-br from-emerald-900/30 to-cyan-900/30 border border-emerald-500/50 rounded-xl p-8 hover:border-emerald-400 transition">
+              <div className="flex items-start gap-4">
+                <span className="text-4xl">🧊</span>
+                <div>
+                  <h3 className="text-2xl font-bold text-emerald-400 mb-2">
+                    성장인자 신호전달 3D 모델 (대화형)
+                  </h3>
+                  <p className="text-gray-400 text-sm mb-3">
+                    Wnt/R-spondin · BMP · TGF-β/Activin · RTK · RHO–ROCK · 산화·NAD+ · 에스트로겐 경로와
+                    PDB 실측 단백질 구조를 한 세포 안에 배치한 3D 모델. 회전·확대하고
+                    부위를 클릭해 각 분자의 위치를 확인할 수 있다.
+                  </p>
+                  <p className="text-sm font-semibold text-emerald-300">
+                    3D 모델 열기 →
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Link>
         </div>
 
         {/* 최근 논문 */}
