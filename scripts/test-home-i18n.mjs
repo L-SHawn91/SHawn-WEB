@@ -29,18 +29,15 @@ assert.doesNotMatch(page, /i18n-exempt/, 'home page should not be exempt after l
 assert.match(client, /^"use client";/, 'home client must be a client component');
 assert.match(client, /useLanguage\(\)/, 'home client should consume LanguageProvider');
 assert.match(client, /homeCopy\[language\]/, 'home client should select copy by active language');
-assert.match(copy, /Researcher homepage/, 'English hero eyebrow should be present');
-assert.match(copy, /연구자 홈페이지/, 'Korean hero eyebrow should be present');
-for (const topic of ['Epigenetics', 'Computational Biology', 'Endometrial Aging', 'Pan-Cancer Clock']) {
-  assert.ok(copy.includes(topic), `research identity topic missing: ${topic}`);
-}
-for (const slot of ['4D EndoAxis', 'PanOrgan_TimeDeviation_Clock']) {
-  assert.ok(copy.includes(slot), `atlas slot missing: ${slot}`);
-}
-// Hero must not carry the old mixed blog/market/search widgets; tools are secondary.
-assert.doesNotMatch(client, /home-search|role="search"|recentPosts|Asset Signals/, 'home should not embed search/blog/market widgets');
-for (const href of ['/papers', '/datasets', '/blog', '/invest']) {
-  assert.ok(nav.includes(`"${href}"`), `secondary nav should keep ${href}`);
+assert.match(copy, /Search papers, topics, authors/, 'English search placeholder should be present');
+assert.match(copy, /논문·주제·저자를 검색하세요/, 'Korean search placeholder should be present');
+// Main page is one search box: reuses the existing /papers search, no extra sections/widgets.
+assert.match(client, /\/papers\?\$\{params\.toString\(\)\}/, 'home search should reuse the existing /papers search');
+assert.equal((client.match(/<form\b/g) || []).length, 1, 'home should contain exactly one search form');
+assert.equal((client.match(/<section\b/g) || []).length, 0, 'home should not contain content sections');
+assert.doesNotMatch(client, /recentPosts|Asset Signals|EndoAxis|PanOrgan|Pan-Cancer/, 'home should not embed blog/market/atlas widgets');
+for (const href of ['/papers', '/datasets', '/blog', '/invest', '/bio', '/about']) {
+  assert.ok(nav.includes(`"${href}"`), `header nav should keep ${href}`);
 }
 // Public-safety: no unpublished-data markers in homepage copy.
 assert.doesNotMatch(copy, /\bp\s*[<=]\s*0?\.\d|\bFDR\b|\bn\s*=\s*\d|\b269\b|TCGA|CPTAC|\bbeta\b|impact factor/i, 'home copy must not contain research numbers or unpublished-data markers');

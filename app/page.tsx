@@ -1,11 +1,10 @@
-// Server shell: homepage copy (ko/en) is rendered by HomePageClient.
+// Server shell: the main page is a single search box rendered by HomePageClient (ko/en).
 import type { Metadata } from "next";
 import { HomePageClient } from "@/components/home/home-page-client";
 
 export const metadata: Metadata = {
-  title: { absolute: "Soohyung Lee (이수형) — Epigenetics & Computational Biology | SHawn_LAB" },
-  description:
-    "Researcher homepage of Dr. Soohyung Lee: epigenetics, computational biology, endometrial aging, and the Pan-Cancer Clock.",
+  title: { absolute: "SHawn_LAB" },
+  description: "Search public papers and datasets. SHawn_LAB — Dr. Soohyung Lee.",
 };
 
 export default function Home() {

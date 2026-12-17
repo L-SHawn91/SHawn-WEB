@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LanguageToggle } from "./language-toggle";
@@ -13,6 +14,13 @@ export function Header() {
     const { language } = useLanguage();
     const t = translations[language];
     const pathname = usePathname();
+    const toolsRef = useRef<HTMLDetailsElement>(null);
+
+    // Close the Tools dropdown after navigating.
+    useEffect(() => {
+        toolsRef.current?.removeAttribute("open");
+    }, [pathname]);
+
     const secondaryActive = SECONDARY_NAV.some((item) => isNavActive(pathname, item.href));
 
     return (
@@ -37,8 +45,8 @@ export function Header() {
                                 {t.nav[item.key]}
                             </Link>
                         ))}
-                        {/* Secondary navigation: existing tools stay reachable but off the first screen. */}
-                        <details className="group relative">
+                        {/* Secondary navigation: existing routes stay reachable from the thin header. */}
+                        <details ref={toolsRef} className="group relative">
                             <summary
                                 className={
                                     "flex cursor-pointer list-none items-center gap-1 transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden " +
