@@ -17,6 +17,9 @@ export function MobileNav() {
     const [open, setOpen] = React.useState(false)
     const [mounted, setMounted] = React.useState(false)
     const pathname = usePathname()
+    const triggerRef = React.useRef<HTMLButtonElement>(null)
+    const closeRef = React.useRef<HTMLButtonElement>(null)
+    const dialogRef = React.useRef<HTMLDivElement>(null)
 
     const { language, setLanguage } = useLanguage()
     const t = translations[language]
@@ -25,12 +28,70 @@ export function MobileNav() {
         setMounted(true)
     }, [])
 
-    // Prevent scrolling when menu is open
+    // Prevent scrolling when menu is open; always restore on close/unmount.
+    React.useEffect(() => {
+        if (!open) return
+        const previous = document.body.style.overflow
+        document.body.style.overflow = "hidden"
+        return () => {
+            document.body.style.overflow = previous
+        }
+    }, [open])
+
+    // The overlay is md:hidden, so close the menu (and release the scroll lock) once the viewport reaches md.
+    React.useEffect(() => {
+        const mql = window.matchMedia("(min-width: 768px)")
+        const onChange = (event: MediaQueryListEvent | MediaQueryList) => {
+            if (event.matches) setOpen(false)
+        }
+        onChange(mql)
+        mql.addEventListener("change", onChange)
+        return () => mql.removeEventListener("change", onChange)
+    }, [])
+
+    // Focus management: move focus in on open, trap Tab, close on Escape, restore focus to the trigger on close.
+    const wasOpen = React.useRef(false)
     React.useEffect(() => {
         if (open) {
-            document.body.style.overflow = "hidden"
-        } else {
-            document.body.style.overflow = "unset"
+            wasOpen.current = true
+            closeRef.current?.focus()
+
+            const onKeyDown = (event: KeyboardEvent) => {
+                if (event.key === "Escape") {
+                    event.preventDefault()
+                    setOpen(false)
+                    return
+                }
+                if (event.key !== "Tab") return
+                const dialog = dialogRef.current
+                if (!dialog) return
+                const focusable = Array.from(
+                    dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+                ).filter((el) => el.getClientRects().length > 0)
+                if (focusable.length === 0) {
+                    event.preventDefault()
+                    return
+                }
+                const first = focusable[0]
+                const last = focusable[focusable.length - 1]
+                const active = document.activeElement as HTMLElement | null
+                if (!active || !dialog.contains(active)) {
+                    event.preventDefault()
+                    first.focus()
+                } else if (event.shiftKey && active === first) {
+                    event.preventDefault()
+                    last.focus()
+                } else if (!event.shiftKey && active === last) {
+                    event.preventDefault()
+                    first.focus()
+                }
+            }
+            document.addEventListener("keydown", onKeyDown)
+            return () => document.removeEventListener("keydown", onKeyDown)
+        }
+        if (wasOpen.current) {
+            wasOpen.current = false
+            triggerRef.current?.focus({ preventScroll: true })
         }
     }, [open])
 
@@ -56,7 +117,7 @@ export function MobileNav() {
 
     return (
         <div className="md:hidden">
-            <Button variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label="Open menu">
+            <Button ref={triggerRef} variant="ghost" size="icon" onClick={() => setOpen(true)} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open}>
                 <Menu className="h-6 w-6" />
             </Button>
 
@@ -65,6 +126,7 @@ export function MobileNav() {
             <AnimatePresence>
                 {open && (
                     <motion.div
+                        ref={dialogRef}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -74,7 +136,7 @@ export function MobileNav() {
                         className="fixed inset-0 z-50 overflow-y-auto bg-background p-4 md:hidden"
                     >
                         <div className="flex justify-end">
-                            <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close menu">
+                            <Button ref={closeRef} variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close menu">
                                 <X className="h-6 w-6" />
                             </Button>
                         </div>
