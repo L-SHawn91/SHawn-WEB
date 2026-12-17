@@ -4,35 +4,51 @@ import fs from 'node:fs';
 
 const pagePath = 'app/page.tsx';
 const clientPath = 'components/home/home-page-client.tsx';
+const copyPath = 'components/home/home-copy.ts';
+const navPath = 'lib/site-nav.ts';
 const translationsPath = 'lib/translations.ts';
 const headerPath = 'components/ui/header.tsx';
 const mobileNavPath = 'components/ui/mobile-nav.tsx';
 const languageTogglePath = 'components/ui/language-toggle.tsx';
 
-for (const file of [pagePath, clientPath, translationsPath, headerPath, mobileNavPath, languageTogglePath]) {
+for (const file of [pagePath, clientPath, copyPath, navPath, translationsPath, headerPath, mobileNavPath, languageTogglePath]) {
   assert.ok(fs.existsSync(file), `${file} should exist`);
 }
 
 const page = fs.readFileSync(pagePath, 'utf8');
 const client = fs.readFileSync(clientPath, 'utf8');
+const copy = fs.readFileSync(copyPath, 'utf8');
+const nav = fs.readFileSync(navPath, 'utf8');
 const translations = fs.readFileSync(translationsPath, 'utf8');
 const header = fs.readFileSync(headerPath, 'utf8');
 const mobileNav = fs.readFileSync(mobileNavPath, 'utf8');
 const languageToggle = fs.readFileSync(languageTogglePath, 'utf8');
 
-assert.match(page, /<HomePageClient\s+recentPosts=\{recentPosts\}/, 'home page should delegate rendering to client i18n component');
+assert.match(page, /<HomePageClient\s*\/>/, 'home page should delegate rendering to client i18n component');
 assert.doesNotMatch(page, /i18n-exempt/, 'home page should not be exempt after language switching is wired');
 assert.match(client, /^"use client";/, 'home client must be a client component');
 assert.match(client, /useLanguage\(\)/, 'home client should consume LanguageProvider');
 assert.match(client, /homeCopy\[language\]/, 'home client should select copy by active language');
-assert.match(client, /SHawn_LAB · public web gateway/, 'English hero copy should be present');
-assert.match(client, /SHawn_LAB · 공개 웹 게이트웨이/, 'Korean hero copy should be present');
-assert.match(client, /Recent Posts/, 'English latest-post heading should be present');
-assert.match(client, /최근 블로그 글/, 'Korean latest-post heading should be present');
+assert.match(copy, /Researcher homepage/, 'English hero eyebrow should be present');
+assert.match(copy, /연구자 홈페이지/, 'Korean hero eyebrow should be present');
+for (const topic of ['Epigenetics', 'Computational Biology', 'Endometrial Aging', 'Pan-Cancer Clock']) {
+  assert.ok(copy.includes(topic), `research identity topic missing: ${topic}`);
+}
+for (const slot of ['4D EndoAxis', 'PanOrgan_TimeDeviation_Clock']) {
+  assert.ok(copy.includes(slot), `atlas slot missing: ${slot}`);
+}
+// Hero must not carry the old mixed blog/market/search widgets; tools are secondary.
+assert.doesNotMatch(client, /home-search|role="search"|recentPosts|Asset Signals/, 'home should not embed search/blog/market widgets');
+for (const href of ['/papers', '/datasets', '/blog', '/invest']) {
+  assert.ok(nav.includes(`"${href}"`), `secondary nav should keep ${href}`);
+}
+// Public-safety: no unpublished-data markers in homepage copy.
+assert.doesNotMatch(copy, /\bp\s*[<=]\s*0?\.\d|\bFDR\b|\bn\s*=\s*\d|\b269\b|TCGA|CPTAC|\bbeta\b|impact factor/i, 'home copy must not contain research numbers or unpublished-data markers');
 assert.match(translations, /home:\s*"홈"/, 'Korean nav.home translation should exist');
 assert.match(translations, /home:\s*"Home"/, 'English nav.home translation should exist');
-assert.match(header, /t\.nav\.home/, 'desktop header should use translated Home label');
-assert.match(mobileNav, /t\.nav\.home/, 'mobile nav should use translated Home label');
+assert.match(header, /t\.nav\[item\.key\]/, 'desktop header should use translated nav labels');
+assert.match(nav, /key: "home"/, 'primary nav should include Home');
+assert.match(mobileNav, /t\.nav\[menu\.key\]/, 'mobile nav should use translated nav labels');
 assert.match(languageToggle, /KO/, 'language toggle should visibly expose KO state');
 assert.match(languageToggle, /EN/, 'language toggle should visibly expose EN state');
 

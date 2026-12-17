@@ -1,23 +1,13 @@
-// Server shell: homepage copy is rendered by HomePageClient.
-import { HomePageClient, type HomePost } from "@/components/home/home-page-client";
-import { getAllPostMeta } from "@/lib/mdx";
-import { BLOG_LANES, getPublicCategoryLabel } from "@/lib/public-labels";
+// Server shell: homepage copy (ko/en) is rendered by HomePageClient.
+import type { Metadata } from "next";
+import { HomePageClient } from "@/components/home/home-page-client";
+
+export const metadata: Metadata = {
+  title: { absolute: "Soohyung Lee (이수형) — Epigenetics & Computational Biology | SHawn_LAB" },
+  description:
+    "Researcher homepage of Dr. Soohyung Lee: epigenetics, computational biology, endometrial aging, and the Pan-Cancer Clock.",
+};
 
 export default function Home() {
-  const posts = getAllPostMeta();
-  const recentPosts: HomePost[] = BLOG_LANES.flatMap((lane) => {
-    const post = posts.find((candidate) => getPublicCategoryLabel(candidate.category) === lane);
-    if (!post) return [];
-
-    return [{
-      slug: post.slug,
-      title: post.title,
-      date: post.date,
-      description: post.description,
-      category: lane,
-      image: post.image,
-    }];
-  });
-
-  return <HomePageClient recentPosts={recentPosts} />;
+  return <HomePageClient />;
 }

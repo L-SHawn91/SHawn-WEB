@@ -10,6 +10,20 @@ SHawn Lab의 공식 홈페이지(`Lab-Homepage`)와 블로그, 디지털 디자�
 - **Sovereign Alpha Design**: 디자인 토큰 및 UI 컴포넌트 라이브러리.
 - **Dashboard Route (`/dashboard`)**: SHawn ecosystem의 canonical user-facing dashboard entrypoint.
 
+## Researcher homepage IA (phase 1)
+The first screen (`/`) is a researcher homepage; existing tools stay available but are off the hero.
+
+| Level | Items | Source |
+|---|---|---|
+| Primary nav | Home, Research (`/#research`), Atlases (`/#atlas`), About | `lib/site-nav.ts` |
+| Secondary nav ("Tools" menu / mobile Tools group) | `/papers`, `/datasets`, `/blog`, `/invest` | `lib/site-nav.ts` |
+| Home sections | Hero + research identity, Research areas, Interactive-atlas slots + featured placeholder, Tools | `components/home/home-page-client.tsx` |
+| Copy (ko/en) | Identity + generic topic notes only | `components/home/home-copy.ts` |
+
+- Language switching (KOR/ENG) reuses `LanguageProvider`; add new strings to both `ko` and `en`.
+- Atlas slots (`4D EndoAxis`, `PanOrgan_TimeDeviation_Clock`) are **locked placeholders** (`components/home/atlas-cartridge-slot.tsx`, `data-state="locked"`). They carry no data. Mount a viewer through the `viewer` prop only after an owner-approved public-safe release; unpublished figures, sample-level data, and unpublished numbers must not be added to this repo.
+- Routes `/papers`, `/datasets`, `/blog`, `/invest`, `/bio` are unchanged.
+
 ## Dashboard governance
 - User-facing dashboard access must default to `SHawn-WEB` route `/dashboard`.
 - `SHawn-dashboard` repo is the prototype/incubation source for dashboard-specific experiments.
