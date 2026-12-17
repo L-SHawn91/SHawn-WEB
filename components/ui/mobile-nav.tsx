@@ -71,7 +71,7 @@ export function MobileNav() {
                         role="dialog"
                         aria-modal="true"
                         aria-label="Menu"
-                        className="fixed inset-0 z-50 overflow-y-auto bg-background p-4"
+                        className="fixed inset-0 z-50 overflow-y-auto bg-background p-4 md:hidden"
                     >
                         <div className="flex justify-end">
                             <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close menu">
