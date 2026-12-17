@@ -49,11 +49,11 @@ const LIMITS = [
 export default function ExmSignaling3dPage() {
   return (
     <div className="min-h-screen flex flex-col bg-black text-white">
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-12">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-8 sm:py-12">
         <div className="mb-10">
-          <div className="inline-flex items-center gap-3 mb-4">
+          <div className="flex items-start gap-3 mb-4">
             <span className="text-4xl">🧬</span>
-            <h1 className="text-4xl md:text-5xl font-bold">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold break-keep">
               자궁내막 오가노이드 · 성장인자 신호전달 3D 모델
             </h1>
           </div>

@@ -18,7 +18,7 @@ const VARIANTS = [
   {
     id: "illust",
     label: "교과서 일러스트",
-    note: "평면 토운 · 핵 내부 시점 대응",
+    note: "평면 톤 · 핵 내부 시점 대응",
     file: "ExM_cell_3D_illust.html",
   },
   {
@@ -47,7 +47,7 @@ export function Exm3dViewer() {
               onClick={() => setActive(v.id)}
               aria-pressed={isActive}
               className={[
-                "rounded-lg border px-4 py-2 text-left text-sm transition",
+                "rounded-lg border px-3 py-2 text-left text-sm transition sm:px-4",
                 isActive
                   ? "border-emerald-400 bg-emerald-500/20 text-emerald-200"
                   : "border-white/15 bg-white/5 text-gray-300 hover:border-emerald-500/50",
@@ -65,7 +65,7 @@ export function Exm3dViewer() {
           key={current.id}
           src={`${BASE}/${current.file}`}
           title="자궁내막 오가노이드 성장인자 신호전달 3D 모델"
-          className="h-[78vh] min-h-[520px] w-full border-0"
+          className="h-[70vh] min-h-[420px] sm:h-[78vh] sm:min-h-[520px] w-full border-0"
           loading="lazy"
         />
       </div>
