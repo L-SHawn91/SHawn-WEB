@@ -10,6 +10,24 @@ SHawn Lab의 공식 홈페이지(`Lab-Homepage`)와 블로그, 디지털 디자�
 - **Sovereign Alpha Design**: 디자인 토큰 및 UI 컴포넌트 라이브러리.
 - **Dashboard Route (`/dashboard`)**: SHawn ecosystem의 canonical user-facing dashboard entrypoint.
 
+## Homepage IA (owner decisions 2026-12-17/18: simple, Google-style, day/night sky)
+The main page (`/`) is a Google-style centerpiece on a day/night sky. No sections, no widgets.
+
+| Level | Items | Source |
+|---|---|---|
+| Main (`/`) | `SHawn_LAB` wordmark + minimal emblem + one-line subtitle, one search box (submits to the existing `/papers` search: `?query=&q=&from=home`), shortcut chips (Papers, Datasets, Blog, Assets, Bio, About) | `components/home/home-page-client.tsx` |
+| Sky | Generative 2D artwork on a full-viewport `<canvas>` (Canvas 2D only, no WebGL, no new dependency). Light theme = Day Pastel (drifting colour fields, simplex-noise flow-field ribbons, grain); dark theme = Night Constellation (milky-way band, star field, procedurally generated constellations via MST that fade in/out, rare shooting star). Seeded by the local calendar day; DPR capped at 2, ~30 fps, paused when the tab is hidden, one static frame under `prefers-reduced-motion`. CSS gradients underneath show instantly / without JS | `components/home/generative-sky.tsx`, `components/home/sky-background.tsx`, `lib/gen2d/*` |
+| Header | Home, About, Tools menu (`/papers`, `/datasets`, `/blog`, `/invest`, `/bio`), KOR/ENG, sun/moon toggle; transparent over the sky on `/` | `lib/site-nav.ts`, `components/ui/header.tsx` |
+| Footer | Hidden on `/` only; unchanged on every other route | `components/ui/footer.tsx` |
+| Copy (ko/en) | Subtitle, placeholder, labels | `components/home/home-copy.ts` |
+
+**Theme (`lib/day-night.ts`, `components/theme-provider.tsx`)**: one pre-paint path. A single inline script in `<head>` (`THEME_INIT_SCRIPT`) sets the `light`/`dark` class on `<html>` before first paint: a stored `light`/`dark` wins; a legacy stored `system` (old next-themes value) follows `prefers-color-scheme` (and live changes of it); anything else, including unreadable storage, falls back to the local hour (06:00-17:59 light, 18:00-05:59 dark). The hour default is never written to storage, and the toggle always writes an explicit `light`/`dark`. `node --experimental-strip-types scripts/test-theme-init.mjs` (run by `check:i18n`) executes the real init script against these cases. The sun/moon toggle saves the choice and the artwork swaps immediately. `next-themes` was removed so no second initializer can flip the class after paint. Visitors previously on the old fixed-dark default who never toggled will see day pastel during the day.
+
+- Language switching (KOR/ENG) reuses `LanguageProvider`; add new strings to both `ko` and `en`.
+- Mobile menu (`components/ui/mobile-nav.tsx`) keeps focus move-in, Tab trap, Escape, focus restore, and closes plus releases the body scroll lock at md+.
+- Do not add unpublished figures, sample-level data, or unpublished numbers (provisional filing item 1047 gate). Sky stars and constellations are decoration only.
+- Routes `/papers`, `/datasets`, `/blog`, `/invest`, `/about`, `/bio` are unchanged.
+
 ## Dashboard governance
 - User-facing dashboard access must default to `SHawn-WEB` route `/dashboard`.
 - `SHawn-dashboard` repo is the prototype/incubation source for dashboard-specific experiments.

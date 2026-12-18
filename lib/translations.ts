@@ -2,6 +2,7 @@ export const translations = {
   ko: {
     nav: {
       home: "홈",
+      tools: "도구",
       about: "소개",
       blog: "블로그",
       bio: "바이오",
@@ -72,6 +73,7 @@ export const translations = {
   en: {
     nav: {
       home: "Home",
+      tools: "Tools",
       about: "About",
       blog: "Blog",
       bio: "Bio",
