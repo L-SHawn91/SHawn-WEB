@@ -11,6 +11,7 @@ import { Header } from "@/components/ui/header";
 import { Footer } from "@/components/ui/footer";
 import { SuppressTitleTooltips } from "@/components/ui/suppress-title-tooltips";
 import { SITE_URL } from "@/lib/site-url";
+import { EARLY_THEME_SCRIPT } from "@/lib/day-night";
 
 const notoSansKR = Noto_Sans_KR({
   subsets: ["latin"],
@@ -84,6 +85,8 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          {/* Day/night default for visitors without a saved theme; runs before paint (see lib/day-night.ts). */}
+          <script dangerouslySetInnerHTML={{ __html: EARLY_THEME_SCRIPT }} />
           <LanguageProvider>
             <SuppressTitleTooltips />
             <Header />

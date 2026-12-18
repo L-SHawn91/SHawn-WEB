@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ReaderUpdatesForm } from "@/components/engagement/reader-updates-form";
 import { useLanguage } from "../providers/language-provider";
 import { translations } from "@/lib/translations";
@@ -8,6 +9,10 @@ import { translations } from "@/lib/translations";
 export function Footer() {
   const { language } = useLanguage();
   const t = translations[language].footer;
+  const pathname = usePathname();
+
+  // The homepage is a single-viewport canvas; the footer stays on every other route.
+  if (pathname === "/") return null;
 
   return (
     <footer className="border-t border-border py-8 md:px-8 md:py-10">

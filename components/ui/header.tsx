@@ -21,10 +21,19 @@ export function Header() {
         toolsRef.current?.removeAttribute("open");
     }, [pathname]);
 
+    // On the homepage the header floats over the day/night sky.
+    const isHome = pathname === "/";
     const secondaryActive = SECONDARY_NAV.some((item) => isNavActive(pathname, item.href));
 
     return (
-        <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg supports-[backdrop-filter]:bg-background/60">
+        <header
+            className={
+                "sticky top-0 z-40 w-full " +
+                (isHome
+                    ? "border-b border-transparent bg-transparent"
+                    : "border-b bg-background/80 backdrop-blur-lg supports-[backdrop-filter]:bg-background/60")
+            }
+        >
             <div className="container flex h-16 items-center justify-between mx-auto px-4">
                 {/* Logo & Desktop Nav */}
                 <div className="flex items-center gap-8">

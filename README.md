@@ -10,18 +10,22 @@ SHawn Lab의 공식 홈페이지(`Lab-Homepage`)와 블로그, 디지털 디자�
 - **Sovereign Alpha Design**: 디자인 토큰 및 UI 컴포넌트 라이브러리.
 - **Dashboard Route (`/dashboard`)**: SHawn ecosystem의 canonical user-facing dashboard entrypoint.
 
-## Homepage IA (owner decision 2026-12-17: simple)
-The main page (`/`) is **one search box** and nothing else.
+## Homepage IA (owner decisions 2026-12-17/18: simple, Google-style, day/night sky)
+The main page (`/`) is a Google-style centerpiece on a day/night sky. No sections, no widgets.
 
 | Level | Items | Source |
 |---|---|---|
-| Main (`/`) | Single search box; submits to the existing `/papers` search (`?query=&q=&from=home`) | `components/home/home-page-client.tsx` |
-| Header | Home, About, and a Tools menu: `/papers`, `/datasets`, `/blog`, `/invest`, `/bio` (mobile menu has the same links) | `lib/site-nav.ts` |
-| Copy (ko/en) | Search placeholder and labels only | `components/home/home-copy.ts` |
+| Main (`/`) | `SHawn_LAB` wordmark + minimal emblem + one-line subtitle, one search box (submits to the existing `/papers` search: `?query=&q=&from=home`), shortcut chips (Papers, Datasets, Blog, Assets, Bio, About) | `components/home/home-page-client.tsx` |
+| Sky | Light theme = Day Pastel gradient; dark theme = Night Constellation (stars + faint constellation lines, slow twinkle, off under `prefers-reduced-motion`) | `components/home/sky-background.tsx`, `app/globals.css` |
+| Header | Home, About, Tools menu (`/papers`, `/datasets`, `/blog`, `/invest`, `/bio`), KOR/ENG, sun/moon toggle; transparent over the sky on `/` | `lib/site-nav.ts`, `components/ui/header.tsx` |
+| Footer | Hidden on `/` only; unchanged on every other route | `components/ui/footer.tsx` |
+| Copy (ko/en) | Subtitle, placeholder, labels | `components/home/home-copy.ts` |
+
+**Theme default (`lib/day-night.ts`)**: the sun/moon toggle switches Day Pastel (`light`) and Night Constellation (`dark`) immediately and saves the choice (next-themes `theme` key), which always wins. A visitor with **no saved theme** gets the local-hour default: 06:00-17:59 light, 18:00-05:59 dark. This is applied by a tiny inline script before first paint (no flash) and is never written to storage, so the hour rule keeps applying until the visitor toggles by hand. Visitors previously on the old fixed-dark default who never toggled will now see day pastel during the day.
 
 - Language switching (KOR/ENG) reuses `LanguageProvider`; add new strings to both `ko` and `en`.
 - Mobile menu (`components/ui/mobile-nav.tsx`) keeps focus move-in, Tab trap, Escape, focus restore, and closes plus releases the body scroll lock at md+.
-- The earlier researcher-hero / atlas-slot prototype was dropped. Do not add unpublished figures, sample-level data, or unpublished numbers (provisional filing item 1047 gate).
+- Do not add unpublished figures, sample-level data, or unpublished numbers (provisional filing item 1047 gate). Sky stars and constellations are decoration only.
 - Routes `/papers`, `/datasets`, `/blog`, `/invest`, `/about`, `/bio` are unchanged.
 
 ## Dashboard governance
