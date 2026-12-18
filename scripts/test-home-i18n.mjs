@@ -37,18 +37,33 @@ assert.equal((client.match(/<form\b/g) || []).length, 1, 'home should contain ex
 assert.equal((client.match(/<section\b/g) || []).length, 0, 'home should not contain content sections');
 assert.doesNotMatch(client, /recentPosts|Asset Signals|EndoAxis|PanOrgan|Pan-Cancer/, 'home should not embed blog/market/atlas widgets');
 assert.match(client, /<SkyBackground \/>/, 'home should render the day/night sky');
+assert.match(client, /HelixEmblem/, 'home should render the emblem');
 assert.match(copy, /Dr\. Soohyung Lee · Epigenetics & Computational Biology/, 'English subtitle should be present');
 assert.match(copy, /이수형 박사 · 후성유전학 · 전산생물학/, 'Korean subtitle should be present');
 for (const href of ['/papers', '/datasets', '/blog', '/invest', '/bio', '/about']) {
   assert.ok(nav.includes(`"${href}"`), `header nav should keep ${href}`);
   assert.ok(client.includes(`"${href}"`), `home shortcuts should include ${href}`);
 }
-// Day/night: light = pastel, dark = constellation, reduced-motion respected; footer hidden on / only.
+// Generative 2D sky (Canvas 2D only): day pastel / night constellation, seeded, DPR cap, 30fps, pause when hidden, reduced motion.
 const sky = fs.readFileSync('components/home/sky-background.tsx', 'utf8');
-const css = fs.readFileSync('app/globals.css', 'utf8');
-assert.match(sky, /dark:hidden/, 'day pastel layer should be light-theme only');
-assert.match(sky, /hidden dark:block/, 'night constellation layer should be dark-theme only');
-assert.match(css, /prefers-reduced-motion: reduce\)\s*\{\s*\.sky-twinkle/, 'twinkle must respect prefers-reduced-motion');
+const gen = fs.readFileSync('components/home/generative-sky.tsx', 'utf8');
+assert.match(sky, /<GenerativeSky \/>/, 'sky background should mount the generative canvas');
+assert.match(sky, /dark:hidden/, 'day base layer should be light-theme only');
+assert.match(sky, /hidden dark:block/, 'night base layer should be dark-theme only');
+assert.match(gen, /getContext\("2d"/, 'sky must use Canvas 2D');
+assert.doesNotMatch(gen + fs.readFileSync('lib/gen2d/night.ts', 'utf8') + fs.readFileSync('lib/gen2d/day.ts', 'utf8'), /webgl|three|getContext\("webgl/i, 'sky must stay 2D (no WebGL/three.js)');
+assert.match(gen, /Math\.min\(window\.devicePixelRatio \|\| 1, m === "night" \? 2 : 1\)/, 'device pixel ratio must be capped (2)');
+assert.match(gen, /1000 \/ 30/, 'frame rate should be throttled to ~30 fps');
+assert.match(gen, /visibilitychange/, 'animation should pause when the tab is hidden');
+assert.match(gen, /prefers-reduced-motion: reduce/, 'reduced motion should render a static frame');
+assert.match(gen, /root\.classList\.contains\("dark"\)/, 'artwork should follow the dark class (theme toggle)');
+assert.match(gen, /hashString\(`\$\{localDayKey\(\)\}/, 'composition should be seeded per day');
+// Single pre-paint theme initialization path (no second script, no next-themes).
+const layout = fs.readFileSync('app/layout.tsx', 'utf8');
+assert.doesNotMatch(layout + fs.readFileSync('components/theme-provider.tsx', 'utf8') + fs.readFileSync('components/ui/mode-toggle.tsx', 'utf8'), /next-themes/, 'theme must use the single in-repo path');
+assert.equal((layout.match(/THEME_INIT_SCRIPT/g) || []).length, 2, 'layout should import and render THEME_INIT_SCRIPT exactly once');
+assert.match(layout, /<head>[\s\S]*THEME_INIT_SCRIPT[\s\S]*<\/head>/, 'theme init script should live in <head>');
+// Footer hidden on / only; default hours 06/18.
 assert.match(fs.readFileSync('components/ui/footer.tsx', 'utf8'), /pathname === "\/"\) return null/, 'footer should be hidden on / only');
 assert.match(fs.readFileSync('lib/day-night.ts', 'utf8'), /DAY_START_HOUR = 6[\s\S]*NIGHT_START_HOUR = 18/, 'day/night default hours should be 06/18');
 // Public-safety: no unpublished-data markers in homepage copy.

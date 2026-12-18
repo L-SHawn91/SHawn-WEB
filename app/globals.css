@@ -266,21 +266,3 @@
     border-radius: 3px 8px 5px 7px / 6px 3px 8px 5px;
   }
 }
-
-/* Homepage night sky: slow twinkle; fully disabled for reduced-motion visitors. */
-@keyframes sky-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-
-.sky-twinkle {
-  animation-name: sky-twinkle;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sky-twinkle {
-    animation: none !important;
-  }
-}

@@ -11,7 +11,7 @@ import { Header } from "@/components/ui/header";
 import { Footer } from "@/components/ui/footer";
 import { SuppressTitleTooltips } from "@/components/ui/suppress-title-tooltips";
 import { SITE_URL } from "@/lib/site-url";
-import { EARLY_THEME_SCRIPT } from "@/lib/day-night";
+import { THEME_INIT_SCRIPT } from "@/lib/day-night";
 
 const notoSansKR = Noto_Sans_KR({
   subsets: ["latin"],
@@ -74,19 +74,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Single pre-paint theme initialization (saved choice, else local hour). See lib/day-night.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className={cn(
         "min-h-screen bg-background font-sans antialiased",
         notoSansKR.variable
       )}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          {/* Day/night default for visitors without a saved theme; runs before paint (see lib/day-night.ts). */}
-          <script dangerouslySetInnerHTML={{ __html: EARLY_THEME_SCRIPT }} />
+        <ThemeProvider>
           <LanguageProvider>
             <SuppressTitleTooltips />
             <Header />
